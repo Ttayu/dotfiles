@@ -15,3 +15,7 @@ bindkey -M emacs "^[h" backward-char
 bindkey -M emacs "^[j" down-line-or-history
 bindkey -M emacs "^[k" up-line-or-history
 bindkey -M emacs "^[l" forward-char
+
+# ^X^E: edit the command line in $VISUAL/$EDITOR (nvim)
+autoload -Uz edit-command-line && zle -N edit-command-line
+bindkey '^X^E' edit-command-line
