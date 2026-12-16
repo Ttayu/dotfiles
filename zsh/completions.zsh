@@ -167,4 +167,4 @@ _fuzzy_path_complete() {
   zle redisplay
 }
 zle -N fuzzy-path-complete _fuzzy_path_complete
-bindkey '^G' fuzzy-path-complete
+bindkey '^S' fuzzy-path-complete  # not ^G: wezterm's leader key
