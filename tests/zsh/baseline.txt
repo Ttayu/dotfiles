@@ -1,0 +1,21 @@
+## run 1
+  603.5 ms  TOTAL
+  239.6 ms  autoload -Uz compinit && compinit
+  161.8 ms  source "~/dotfiles/zsh/env.zsh"
+   90.9 ms    eval "$(uv generate-shell-completion zsh)"
+   47.6 ms  eval "$(~/.local/bin/mise activate zsh)"
+   24.9 ms  source "~/.local/share/sheldon/repos/github.com/hlissner/zsh-autopair/zsh-autopair.plu
+## run 2
+  586.5 ms  TOTAL
+  231.2 ms  autoload -Uz compinit && compinit
+  168.1 ms  source "~/dotfiles/zsh/env.zsh"
+   87.6 ms    eval "$(uv generate-shell-completion zsh)"
+   44.8 ms  eval "$(~/.local/bin/mise activate zsh)"
+   19.5 ms  source "~/.local/share/sheldon/repos/github.com/hlissner/zsh-autopair/zsh-autopair.plu
+## run 3
+  615.8 ms  TOTAL
+  237.3 ms  autoload -Uz compinit && compinit
+  190.0 ms  source "~/dotfiles/zsh/env.zsh"
+   84.3 ms    eval "$(uv generate-shell-completion zsh)"
+   43.6 ms  eval "$(~/.local/bin/mise activate zsh)"
+   23.4 ms  source "~/.local/share/sheldon/repos/github.com/hlissner/zsh-autopair/zsh-autopair.plu
