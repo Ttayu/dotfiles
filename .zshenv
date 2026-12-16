@@ -10,4 +10,8 @@ path=(
   /opt/homebrew/bin(N-/) /opt/homebrew/sbin(N-/)
   $path
 )
+export FZF_DEFAULT_OPTS="--height 40% --reverse --border"
+export FZF_CTRL_T_COMMAND="rg --files --no-ignore --hidden --follow --glob '!.git/*'"
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=header,grid --line-range :100 {}'"
+export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
 [[ -r ~/.zshenv.local ]] && source ~/.zshenv.local

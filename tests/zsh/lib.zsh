@@ -1,20 +1,21 @@
 # Sandbox helpers for zsh config tests. Source from a test script (zsh).
 # Interactive shells run the repo's config (ZDOTDIR=repo) inside a private tmux server,
-# with their own HISTFILE and sheldon data. sbx_finish fails if the real
-# ~/.zsh_history or sheldon plugins.lock changed.
+# with their own HISTFILE and sheldon data. sbx_finish fails if sandbox commands reached
+# the real ~/.zsh_history (live shells keep appending, so size/mtime can't be compared)
+# or if the real sheldon plugins.lock changed.
 
 SBX_REPO=${${(%):-%x}:A:h:h:h}
 SBX_FAILS=0
 
 _sbx_state() {
-  print -r -- "$(stat -c '%s %Y' ~/.zsh_history 2>/dev/null)" \
+  print -r -- "$(grep -a -c SBX-READY ~/.zsh_history)" \
     "$(sha256sum ~/.local/share/sheldon/plugins.lock 2>/dev/null)"
 }
 
 sbx_init() {
   SBX=$(mktemp -d)
   SBX_STATE=$(_sbx_state)
-  cp -r ~/.local/share/sheldon $SBX/sheldon-data
+  cp -a ~/.local/share/sheldon $SBX/sheldon-data  # -a keeps modes; compaudit rejects group-writable fpath dirs
   print -r -- 'sed -i "1s/\$/ edited/" "$1"' > $SBX/fake-editor && chmod +x $SBX/fake-editor
   SBX_ENV=(
     ZDOTDIR=$SBX_REPO HISTFILE=$SBX/hist VISUAL=$SBX/fake-editor XDG_CACHE_HOME=$SBX/cache
