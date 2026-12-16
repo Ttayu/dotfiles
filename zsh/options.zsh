@@ -1,26 +1,10 @@
-typeset -gU path PATH
-path=(
-  /usr/local/bin(N-/)
-  /usr/bin
-  /bin
-  /usr/local/sbin(N-/)
-  /usr/sbin
-  /sbin
-  "$HOME/.local/bin"(N-/)
-  "$path[@]"
-)
-export XDG_RUNTIME_DIR=/tmp/
-
-HISTFILE=$HOME/.zsh_history
+# Options and history. Sourced synchronously, before plugins.
+: ${HISTFILE:=$HOME/.zsh_history}  # the environment may override it (tests)
 HISTSIZE=100000
 SAVEHIST=100000
 
-if [[ ! -d $HOME/.zfunc ]]; then
-  mkdir $HOME/.zfunc
-fi
-fpath+=~/.zfunc # for poetry (python)
-
-setopt share_history
+# 打った時点でファイルに書く。他の shell の分は取り込まない (↑ は自 pane だけ。Ctrl-R は history.zsh)
+setopt extended_history inc_append_history
 # 重複を記録しない
 setopt hist_find_no_dups
 setopt hist_ignore_all_dups
