@@ -50,120 +50,44 @@ _vim_files() {
   functions[_urls]="$body"
 }
 
+# ^S: fuzzy-complete the path before the cursor. One match is inserted directly, several open fzf.
+# Nothing under the typed directory: search the current directory instead.
+
+# _fpc_split LBUFFER: reply=(raw-word unquoted-dir-prefix query)
+_fpc_split() {
+  local -a words=(${(z)1})
+  local raw=$words[-1]
+  [[ -z $1 || $1 == *[[:space:]] ]] && raw=
+  local token=${(Q)raw}
+  [[ $raw == [\'\"]* && $token == $raw[1]* ]] && token=${(Q)${:-$raw$raw[1]}}  # unclosed quote
+  if [[ $token == */* ]]; then reply=("$raw" "${token%/*}/" "${token##*/}"); else reply=("$raw" "" "$token"); fi
+}
+
+# _fpc_format PREFIX SELECTED: shell-quoted text to insert; a leading ~/ stays expandable
+_fpc_format() {
+  local p=$1$2
+  if [[ $p == '~/'* ]]; then print -rn -- "~/${(q)p#\~/}"; else print -rn -- ${(q)p}; fi
+}
+
+# _fpc_candidates DIR QUERY: paths under DIR (relative, dirs end with /) fuzzily matching QUERY
+_fpc_candidates() {
+  local all=$(fd --type f --type d --hidden --exclude .git --exclude node_modules \
+    --exclude .venv --exclude __pycache__ --base-directory $1 . 2>/dev/null)
+  if [[ -n $2 ]]; then print -r -- $all | fzf --scheme=path --filter=$2; else print -r -- $all; fi
+}
+
 _fuzzy_path_complete() {
   emulate -L zsh
-  setopt localoptions noshwordsplit pipefail
-  local left token prefix query base relbase
-  local all filtered selected insert
-  local count
-  local global_all global_filtered global_count
-  left=$LBUFFER
-  token=${left##* }
-  if [[ $token == */* ]]; then
-    prefix=${token%/*}/
-    query=${token##*/}
-  else
-    prefix=""
-    query=$token
+  _fpc_split $LBUFFER
+  local raw=$reply[1] prefix=$reply[2] query=$reply[3]
+  local -a hits=(${(f)"$(_fpc_candidates ${${prefix/#\~/$HOME}:-.} $query)"})
+  (( $#hits )) || { prefix=; hits=(${(f)"$(_fpc_candidates . $query)"}) }
+  (( $#hits )) || { zle -M "no match"; return 0 }
+  local sel=$hits[1]
+  if (( $#hits > 1 )); then
+    sel=$(print -rl -- $hits | fzf --scheme=path --query=$query --height=40% --reverse) || { zle redisplay; return 0 }
   fi
-  base=${prefix:-.}
-  relbase=${base%/}
-  _fd_candidates() {
-    local search_base=$1
-    {
-      fd . "$search_base" \
-        --type d \
-        --hidden \
-        --exclude .git \
-        --exclude node_modules \
-        --exclude .venv \
-        --exclude __pycache__
-      fd . "$search_base" \
-        --type f \
-        --hidden \
-        --exclude .git \
-        --exclude node_modules \
-        --exclude .venv \
-        --exclude __pycache__
-    }
-  }
-  _count_lines() {
-    sed '/^$/d' | wc -l | tr -d ' '
-  }
-  if [[ -d $base ]]; then
-    all=$(_fd_candidates "$base" | sed "s#^${relbase}/##")
-    if [[ -n $query ]]; then
-      filtered=$(printf '%s\n' "$all" | fzf --scheme=path --filter="$query")
-    else
-      filtered=$all
-    fi
-    count=$(printf '%s\n' "$filtered" | _count_lines)
-  else
-    count=0
-    filtered=""
-    all=""
-  fi
-  if [[ $count -eq 0 ]]; then
-    global_all=$(_fd_candidates ".")
-    if [[ -n $query ]]; then
-      global_filtered=$(printf '%s\n' "$global_all" | fzf --scheme=path --filter="$query")
-    else
-      global_filtered=$global_all
-    fi
-    global_count=$(printf '%s\n' "$global_filtered" | _count_lines)
-    case $global_count in
-      0)
-        zle -M "no match"
-        return 0
-        ;;
-      1)
-        selected=$global_filtered
-        ;;
-      *)
-        selected=$(
-          printf '%s\n' "$global_filtered" | \
-            fzf \
-              --scheme=path \
-              --query="$query" \
-              --select-1 \
-              --exit-0 \
-              --height=40% \
-              --reverse
-        )
-        [[ -n $selected ]] || return 0
-        ;;
-    esac
-    insert=$selected
-    [[ -d $insert ]] && insert="${insert}/"
-    LBUFFER="${left%$token}$insert"
-    zle redisplay
-    return 0
-  fi
-  case $count in
-    1)
-      selected=$filtered
-      ;;
-    *)
-      selected=$(
-        printf '%s\n' "$filtered" | \
-          fzf \
-            --scheme=path \
-            --query="$query" \
-            --select-1 \
-            --exit-0 \
-            --height=40% \
-            --reverse
-      )
-      [[ -n $selected ]] || return 0
-      ;;
-  esac
-  if [[ $relbase == "." || -z $relbase ]]; then
-    insert=$selected
-  else
-    insert="${relbase}/${selected}"
-  fi
-  [[ -d $insert ]] && insert="${insert}/"
-  LBUFFER="${left%$token}$insert"
+  LBUFFER=${LBUFFER[1,-$#raw-1]}$(_fpc_format $prefix $sel)
   zle redisplay
 }
 zle -N fuzzy-path-complete _fuzzy_path_complete
