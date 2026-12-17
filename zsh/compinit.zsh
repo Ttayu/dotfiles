@@ -1,9 +1,11 @@
-# compinit -C on a cached dump; the dump and the generated completions are rebuilt daily in the background.
+# compinit -C on a cached dump. The dump and the generated scripts (uv/mise completions, fzf) are rebuilt
+# daily in the background.
 
 # Temp files outside fpath, then mv: other shells never read a half-written file.
-_dotfiles_rebuild_completions() {
+_dotfiles_rebuild_cache() {
   (( $+commands[uv] )) && uv generate-shell-completion zsh >| $1/uv.$$ && mv -f $1/uv.$$ $1/completions/_uv
   (( $+commands[mise] )) && mise completion zsh >| $1/mise.$$ && mv -f $1/mise.$$ $1/completions/_mise
+  (( $+commands[fzf] )) && fzf --zsh >| $1/fzf.$$ && mv -f $1/fzf.$$ $1/fzf.zsh
   compinit -i -d $1/zcompdump.$$ && mv -f $1/zcompdump.$$ $1/zcompdump  # -i: no compaudit prompt
   rm -f $1/*.$$(N)
 }
@@ -19,9 +21,9 @@ _dotfiles_rebuild_completions() {
   )
   autoload -Uz compinit
   if [[ ! -e $dir/zcompdump ]]; then
-    _dotfiles_rebuild_completions $dir 2>/dev/null
+    _dotfiles_rebuild_cache $dir 2>/dev/null
   elif (( ! $#fresh )); then
-    _dotfiles_rebuild_completions $dir &>/dev/null &!
+    _dotfiles_rebuild_cache $dir &>/dev/null &!
   fi
   compinit -C -d $dir/zcompdump
 }

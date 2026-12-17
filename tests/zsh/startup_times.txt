@@ -5,3 +5,4 @@ deferred, -dmszpr                                          TERM=screen          
 all before the prompt, no mise activate, autopair preset   TERM=screen          1197 / 112 / 105
 same                                                       TERM=tmux-256color   1345 /  78 /  72
 + mise activate deferred                                   TERM=tmux-256color    610 / 100 /  98
++ fzf script cached                                        TERM=tmux-256color    600 /  75 /  77
