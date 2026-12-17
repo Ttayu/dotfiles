@@ -1,4 +1,4 @@
-# Options and history. Sourced synchronously, before plugins.
+# Options and history.
 : ${HISTFILE:=$HOME/.zsh_history}  # the environment may override it (tests)
 HISTSIZE=100000
 SAVEHIST=100000

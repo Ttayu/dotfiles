@@ -1,0 +1,7 @@
+# Time until the shell is usable, in a sandbox tmux pane (ms). Runs: no cache / warm / warm.
+# TERM=screen adds ~30 ms (zsh-256color runs `toe -a`); real tmux/WezTerm use *-256color.
+deferred, hooks after every task (before stage 1)          TERM=screen          2436 / 877 / 905
+deferred, -dmszpr                                          TERM=screen           858 / 263 / 244
+all before the prompt, no mise activate, autopair preset   TERM=screen          1197 / 112 / 105
+same                                                       TERM=tmux-256color   1345 /  78 /  72
++ mise activate deferred                                   TERM=tmux-256color    610 / 100 /  98
