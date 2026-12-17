@@ -25,7 +25,7 @@ sbx_init() {
   SBX_TMUX=(tmux -L sbx$$ -f /dev/null)
 }
 
-# sbx_tmux N: start N panes running `zsh -i` (stderr to $SBX/stderr), wait until deferred loading is done.
+# sbx_tmux N: start N panes running `zsh -i` (stderr to $SBX/stderr), wait until each shell is ready.
 sbx_tmux() {
   local i cmd="env ${(j: :)${(@q)SBX_ENV}} zsh -i 2>>$SBX/stderr"
   $SBX_TMUX new-session -d -s t -x 160 -y 30 $cmd
@@ -33,7 +33,7 @@ sbx_tmux() {
   for (( i = 0; i < $1; i++ )); do _sbx_wait_ready $i || return 1; done
 }
 
-# alias.zsh is the last deferred file; its alias `cn` means loading is done. Typed text must avoid
+# alias.zsh is loaded last; its alias `cn` means startup is done. Typed text must avoid
 # brackets and quotes (zsh-autopair inserts the closing pair).
 _sbx_wait_ready() {
   local n

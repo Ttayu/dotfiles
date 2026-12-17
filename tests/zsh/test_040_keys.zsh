@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# Wiring: keys are bound to our widgets after deferred loading, and ^] moves the cursor in a real pane.
+# Wiring: keys are bound to our widgets after startup, and ^] moves the cursor in a real pane.
 #
 # | key  | widget                 |
 # |------|------------------------|
