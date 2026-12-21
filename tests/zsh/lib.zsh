@@ -6,6 +6,10 @@
 
 SBX_REPO=${${(%):-%x}:A:h:h:h}
 SBX_FAILS=0
+SBX_TMUX=(tmux -L sbx$$ -f /dev/null)
+# Clean up even when interrupted: a leftover tmux server stops tmux-continuum's autosave in the real tmux.
+trap '$SBX_TMUX kill-server 2>/dev/null; [[ -n $SBX ]] && rm -rf $SBX' EXIT
+trap 'exit 130' INT TERM HUP
 
 _sbx_state() {
   print -r -- "$(grep -a -c SBX-READY ~/.zsh_history)" \
@@ -22,7 +26,6 @@ sbx_init() {
     SHELDON_DATA_DIR=$SBX/sheldon-data SHELDON_CONFIG_DIR=$SBX_REPO/.config/sheldon
   )
   env $SBX_ENV sheldon lock >/dev/null 2>&1
-  SBX_TMUX=(tmux -L sbx$$ -f /dev/null)
 }
 
 # sbx_tmux N: start N panes running `zsh -i` (stderr to $SBX/stderr), wait until each shell is ready.
@@ -59,7 +62,6 @@ check() {
 sbx_finish() {
   $SBX_TMUX kill-server 2>/dev/null
   [[ $(_sbx_state) == $SBX_STATE ]] || { print "FAIL real ~/.zsh_history or sheldon lock modified"; (( SBX_FAILS++ )) }
-  rm -rf $SBX
   print -r -- "--- $SBX_FAILS failure(s)"
   return $(( SBX_FAILS > 0 ))
 }
