@@ -58,8 +58,6 @@ o.foldmethod = "marker"
 o.mouse = "n"
 -- Disable copying files on write
 o.backupcopy = "no"
--- Command history length
-o.history = 1000
 -- Ignore negative sign for CTRL-A/X
 o.nrformats = "unsigned"
 -- Fancy window separators

@@ -42,14 +42,12 @@ return {
       { "<Leader>lx",  "<CMD>lua vim.lsp.buf.references()<CR>",                          desc = "References" },
       { "<Leader>lr",  "<CMD>Lspsaga rename<CR>",                                        desc = "Rename Symbol" },
       { "<Leader>lt",  "<CMD>Lspsaga goto_type_definition<CR>",                          desc = "Type Definition" },
-      { "<Leader>lo",  "<CMD>Lspsaga outline<CR>",                                       desc = "Type Definition" },
+      { "<Leader>lo",  "<CMD>Lspsaga outline<CR>",                                       desc = "Outline" },
       -- diagnostics
       { "<Leader>le",  "<CMD>Lspsaga show_line_diagnostics<CR>",                         desc = "Line Diagnostics" },
       { "<Leader>lb",  "<CMD>Lspsaga show_buf_diagnostics<CR>",                          desc = "Buffer Diagnostics" },
       { "<Leader>ln",  "<CMD>Lspsaga diagnostic_jump_next<CR>",                          desc = "Next Diagnostic" },
       { "<Leader>lp",  "<CMD>Lspsaga diagnostic_jump_prev<CR>",                          desc = "Prev Diagnostic" },
-      -- signature help
-      { "<C-s>",       "<CMD>lua vim.lsp.buf.signature_help()<CR>",                      mode = "i",                  desc = "Signature Help (Insert)" },
     }
   },
   -- {
@@ -68,14 +66,8 @@ return {
     dependencies = {
       "mason.nvim",
       { "nvimtools/none-ls.nvim", opts = {} },
-      "zeioth/none-ls-external-sources.nvim",
     },
-    opts = {
-      external_sources = {
-        'none-ls-external-sources.diagnostics.ruff',
-        'none-ls-external-sources.formatting.ruff',
-      }
-    },
+    opts = {},
   },
   {
     "bassamsdata/namu.nvim",
@@ -92,7 +84,7 @@ return {
     },
     keys = {
       { "<Leader>ls", "<CMD>Namu symbols<CR>",  desc = "LSP Symbols" },
-      { "<Leader>lS", "<CMD>Nam workspace<CR>", desc = "LSP Workspace Symbols" },
+      { "<Leader>lS", "<CMD>Namu workspace<CR>", desc = "LSP Workspace Symbols" },
     }
   }
 }

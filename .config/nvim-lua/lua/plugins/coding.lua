@@ -210,30 +210,18 @@ return {
     end
   },
   {
-    {
-
-      "ysmb-wtsg/in-and-out.nvim",
-      lazy = false,
-      event = { "InsertEnter", "CmdLineEnter" },
-      priority = 1000,
-      keys = {
-        {
-          "<M-l>",
-          function() require("in-and-out").in_and_out() end,
-          mode = "i",
-          desc = "in-and-out",
-        },
-      },
-    }
+    "ysmb-wtsg/in-and-out.nvim",
+    keys = {
+      { "<M-l>", function() require("in-and-out").in_and_out() end, mode = "i", desc = "in-and-out" },
+    },
   },
   {
     "ThePrimeagen/refactoring.nvim",
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
-      "lewis6991/async.nvim",
     },
-    lazy = false,
+    cmd = "Refactor",
     opts = {},
   },
   {
