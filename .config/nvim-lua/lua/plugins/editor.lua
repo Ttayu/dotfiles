@@ -43,8 +43,9 @@ return {
     "rainbowhxch/accelerated-jk.nvim",
     event = "VeryLazy",
     keys = {
-      { "j", "<Plug>(accelerated_jk_gj)", desc = "Accelerated gj movement" },
-      { "k", "<Plug>(accelerated_jk_gk)", desc = "Accelerated gk movement" },
+      -- with a count, move by real lines so it matches 'relativenumber'
+      { "j", function() return vim.v.count == 0 and "<Plug>(accelerated_jk_gj)" or "j" end, expr = true, remap = true, desc = "Accelerated gj movement" },
+      { "k", function() return vim.v.count == 0 and "<Plug>(accelerated_jk_gk)" or "k" end, expr = true, remap = true, desc = "Accelerated gk movement" },
     }
   },
   {
@@ -53,7 +54,6 @@ return {
     keys = {
       { "<Leader>gs", "<CMD>Gitsigns stage_hunk<CR>",          mode = { "n", "v" },         desc = "Stage Hunk" },
       { "<Leader>gr", "<CMD>Gitsigns reset_hunk<CR>",          mode = { "n", "v" },         desc = "Reset Hunk" },
-      { "<Leader>gu", "<CMD>Gitsigns undo_stage_hunk<CR>",     desc = "Undo Stage Hunk" },
       { "<Leader>gp", "<CMD>Gitsigns preview_hunk<CR>",        desc = "Preview Hunk" },
       { "<Leader>gi", "<CMD>Gitsigns preview_hunk_inline<CR>", desc = "Preview Hunk Inline" },
       { "<Leader>gb", "<CMD>Gitsigns blame<CR>",               desc = "Blame Buffer" },

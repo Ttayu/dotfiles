@@ -31,7 +31,15 @@ vim.keymap.set("n", "sw", "<cmd>tabclose<CR>", opts)
 vim.keymap.set("n", "<C-h>", "<C-w>h", opts)
 vim.keymap.set("n", "<C-j>", "<C-w>j", opts)
 vim.keymap.set("n", "<C-k>", "<C-w>k", opts)
-vim.keymap.set("n", "<C-l>", "<C-w>l", opts)
+-- clear multicursors (0.13) if there are any, else go to the right window
+vim.keymap.set("n", "<C-l>", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  if #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) > 0 then
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  else
+    vim.cmd.wincmd("l")
+  end
+end, opts)
 
 -- Line beginnings and ends
 vim.keymap.set({ "n", "v", "o" }, "H", "^", opts)
