@@ -1,45 +1,47 @@
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    branch = "master",
+    branch = "main",
     lazy = false,
     build = ":TSUpdate",
-    dependencies = {
-      "RRethy/nvim-treesitter-endwise",
-      "RRethy/nvim-treesitter-textsubjects",
-      "nvim-treesitter/nvim-treesitter-textobjects",
-    },
-    main = "nvim-treesitter.configs",
-    opts = {
-      highlight = { enable = true },
-      incremental_selection = { enable = true },
-      indent = { enable = true },
-      textsubjects = {
-        enable = true,
-        prev_selection = ",",
-        keymaps = {
-          ["."] = "textsubjects-smart",
-          [";"] = "textsubjects-container-outer",
-          ["i;"] = "textsubjects-container-inner",
-        }
-      },
-      textobjects = {
-        select = {
-          enable = true,
-          lookahead = true,
-          keymaps = {
-            ["ao"] = { query = "@assignment.outer", desc = "Select outer part of an assignment" },
-            ["ai"] = { query = "@assignment.inner", desc = "Select inner part of an assignment" },
-            ["ah"] = { query = "@assignment.lhs", desc = "Select left hand side of an assignment" },
-            ["al"] = { query = "@assignment.rhs", desc = "Select right hand side of an assignment" },
-            ["af"] = { query = "@function.outer", desc = "Select outerpart of a function region." },
-            ["if"] = { query = "@function.inner", desc = "Select outerpart of a function region." },
-            ["ac"] = { query = "@class.outer", desc = "Select outerpart of a class region." },
-            ["ic"] = { query = "@class.inner", desc = "Select outerpart of a class region." },
-          }
-        }
-      },
-    }
+    config = function()
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function(ev)
+          if not pcall(vim.treesitter.start, ev.buf) then return end
+          vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
+      })
+    end,
+  },
+  {
+    "nvim-treesitter/nvim-treesitter-textobjects",
+    branch = "main",
+    event = { "BufNewFile", "BufReadPre" },
+    config = function()
+      require("nvim-treesitter-textobjects").setup({ select = { lookahead = true } })
+      local select = require("nvim-treesitter-textobjects.select").select_textobject
+      for lhs, query in pairs({
+        ao = "@assignment.outer",
+        ai = "@assignment.inner",
+        ah = "@assignment.lhs",
+        al = "@assignment.rhs",
+        af = "@function.outer",
+        ["if"] = "@function.inner",
+        ac = "@class.outer",
+        ic = "@class.inner",
+      }) do
+        vim.keymap.set({ "x", "o" }, lhs, function() select(query, "textobjects") end, { desc = query })
+      end
+    end,
+  },
+  {
+    "kevintraver/nvim-treesitter-textsubjects",
+    branch = "nvim-treesitter-main-migration",
+    event = { "BufNewFile", "BufReadPre" },
+  },
+  {
+    "RRethy/nvim-treesitter-endwise",
+    event = { "BufNewFile", "BufReadPre" },
   },
   {
     "nvim-treesitter/nvim-treesitter-context",
