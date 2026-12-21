@@ -37,8 +37,5 @@ github = "hlissner/zsh-autopair"
 # skip autopair's `bindkey | cut` lookups at load (values for bindkey -e)
 hooks.pre = "AUTOPAIR_SPC_WIDGET=self-insert AUTOPAIR_BKSPC_WIDGET=backward-delete-char AUTOPAIR_DELWORD_WIDGET=backward-kill-word"
 
-[plugins.docker-zsh-completion]
-github = "greymd/docker-zsh-completion"
-
 [plugins.fzf-docker]
 github = "pierpo/fzf-docker"

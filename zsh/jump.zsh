@@ -28,7 +28,7 @@ jump-to-char() {
   zle -R "jump: type a label (Esc: cancel)"
   read -k 1 k
   BUFFER=$orig region_highlight=($hl)
-  i=${labels[(i)$k]}
+  i=${labels[(ie)$k]}
   (( i <= $#t )) && CURSOR=$t[i]
   zle -R
 }
