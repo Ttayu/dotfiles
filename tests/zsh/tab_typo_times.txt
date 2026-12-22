@@ -1,0 +1,74 @@
+# Tab on a typo, per completion config (tests/zsh/test_002_tab_typo_time.zsh). One run = one Tab.
+# The first run's B/C rows were dropped: a quoting bug left _approximate/_history in (fixed; valid B/C rows below).
+A_current  gti  TIMEOUT(60s)
+A_current         gti                    run2  66791.8 ms
+A_current         ls $SBX/proj/trian     run1    263.5 ms
+A_current         ls $SBX/proj/trian     run2    270.4 ms
+A_current         ls $SBX/big/zzqx       run1   1084.7 ms
+A_current         ls $SBX/big/zzqx       run2   1080.4 ms
+D_no_substring  gti  TIMEOUT(60s)
+D_no_substring    gti                    run2  66782.5 ms
+D_no_substring    ls $SBX/proj/trian     run1    153.3 ms
+D_no_substring    ls $SBX/proj/trian     run2    154.7 ms
+D_no_substring    ls $SBX/big/zzqx       run1    771.5 ms
+D_no_substring    ls $SBX/big/zzqx       run2    772.1 ms
+E_complete_only   gti                    run1     45.8 ms
+E_complete_only   gti                    run2     43.4 ms
+E_complete_only   ls $SBX/proj/trian     run1     19.4 ms
+E_complete_only   ls $SBX/proj/trian     run2     18.1 ms
+E_complete_only   ls $SBX/big/zzqx       run1    394.8 ms
+E_complete_only   ls $SBX/big/zzqx       run2    394.0 ms
+E_complete_only   gti                    run1     47.7 ms
+E_complete_only   gti                    run2     42.8 ms
+E_complete_only   ls $SBX/proj/trian     run1     19.9 ms
+E_complete_only   ls $SBX/proj/trian     run2     17.7 ms
+E_complete_only   ls $SBX/big/zzqx       run1    395.6 ms
+E_complete_only   ls $SBX/big/zzqx       run2    396.7 ms
+F_plus_match      gti                    run1     46.9 ms
+F_plus_match      gti                    run2     41.7 ms
+F_plus_match      ls $SBX/proj/trian     run1     19.4 ms
+F_plus_match      ls $SBX/proj/trian     run2     18.4 ms
+F_plus_match      ls $SBX/big/zzqx       run1    398.5 ms
+F_plus_match      ls $SBX/big/zzqx       run2    396.6 ms
+G_plus_history    gti                    run1    273.8 ms
+G_plus_history    gti                    run2    274.1 ms
+G_plus_history    ls $SBX/proj/trian     run1    251.3 ms
+G_plus_history    ls $SBX/proj/trian     run2    252.0 ms
+G_plus_history    ls $SBX/big/zzqx       run1    641.7 ms
+G_plus_history    ls $SBX/big/zzqx       run2    658.0 ms
+H_plus_approximate  gti  TIMEOUT(60s)
+H_plus_approximate  gti  TIMEOUT(60s)
+H_plus_approximate ls $SBX/proj/trian     run1     28.3 ms
+H_plus_approximate ls $SBX/proj/trian     run2     26.3 ms
+H_plus_approximate ls $SBX/big/zzqx       run1    828.1 ms
+H_plus_approximate ls $SBX/big/zzqx       run2    836.1 ms
+I_plus_prefix     gti                    run1     44.7 ms
+I_plus_prefix     gti                    run2     41.3 ms
+I_plus_prefix     ls $SBX/proj/trian     run1     19.5 ms
+I_plus_prefix     ls $SBX/proj/trian     run2     18.0 ms
+I_plus_prefix     ls $SBX/big/zzqx       run1    395.7 ms
+I_plus_prefix     ls $SBX/big/zzqx       run2    397.9 ms
+J_B_without_oldlist gti                    run1    108.7 ms
+J_B_without_oldlist gti                    run2    113.0 ms
+K_history_prefix  gti                    run1    110.2 ms
+K_history_prefix  gti                    run2    111.7 ms
+B_no_approximate  gti                    run1    294.9 ms
+B_no_approximate  gti                    run2    278.6 ms
+C_no_history  gti  TIMEOUT(60s)
+C_no_history  gti  TIMEOUT(60s)
+L_approx_max1  gti  TIMEOUT(60s)
+L_approx_max1     gti                    run2  66719.7 ms
+M_approx_nosubstr  gti  TIMEOUT(60s)
+M_approx_nosubstr  gti  TIMEOUT(60s)
+P1_proposed       gti                    run1     46.9 ms
+P1_proposed       gti                    run2     44.2 ms
+P1_proposed       ls $SBX/proj/trian     run1     20.5 ms
+P1_proposed       ls $SBX/proj/trian     run2     18.6 ms
+P1_proposed       ls $SBX/big/zzqx       run1    396.3 ms
+P1_proposed       ls $SBX/big/zzqx       run2    397.7 ms
+P2_proposed_nosub gti                    run1     27.6 ms
+P2_proposed_nosub gti                    run2     28.9 ms
+P2_proposed_nosub ls $SBX/proj/trian     run1     12.4 ms
+P2_proposed_nosub ls $SBX/proj/trian     run2     12.0 ms
+P2_proposed_nosub ls $SBX/big/zzqx       run1    198.7 ms
+P2_proposed_nosub ls $SBX/big/zzqx       run2    201.9 ms

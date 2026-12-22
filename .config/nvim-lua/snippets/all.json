@@ -1,0 +1,9 @@
+{
+  "arrow": {
+    "prefix": "zl",
+    "body": [
+      "->"
+    ],
+    "description": "expand zl to ->"
+  }
+}
