@@ -1,0 +1,90 @@
+return {
+  {
+    "mason-org/mason-lspconfig.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    dependencies = {
+      { "mason-org/mason.nvim", opts = {} },
+      "neovim/nvim-lspconfig",
+    },
+    config = function()
+      require("mason-lspconfig").setup {}
+      vim.diagnostic.config({
+        float = {
+          source = "if_many", -- Or "if_many"
+        },
+        virtual_text = {
+          current_line = false,
+        },
+        -- https://github.com/nvimdev/lspsaga.nvim/issues/1520#issuecomment-2631782677
+        severity_sort = true,
+        update_in_insert = false,
+        underline = true,
+      })
+    end
+  },
+  {
+    "nvimdev/lspsaga.nvim",
+    event = "VeryLazy",
+    opts = {
+      lightbulb = {
+        sign = false,
+        enable_in_insert = false,
+      },
+    },
+    keys = {
+      { "<Leader>la",  "<CMD>Lspsaga code_action<CR>",                                   desc = "LSP Code Action" },
+      { "<Leader>lc",  "<CMD>lua vim.lsp.buf.declaration()<CR>",                         desc = "Goto Declaration" },
+      { "<Leader>ldp", "<CMD>Lspsaga peek_definition<CR>",                               desc = "Peek Definition" },
+      { "<Leader>ldd", "<CMD>Lspsaga goto_definition<CR>",                               desc = "Goto Definition" },
+      { "<Leader>lf",  "<CMD>lua vim.lsp.buf.format{ timeout_ms=5000, async=true }<CR>", desc = "Format Buffer" },
+      { "<Leader>lh",  "<CMD>Lspsaga hover_doc<CR>",                                     desc = "Hover Documentation" },
+      { "<Leader>li",  "<CMD>lua vim.lsp.buf.implementation()<CR>",                      desc = "Goto Implementation" },
+      { "<Leader>lx",  "<CMD>lua vim.lsp.buf.references()<CR>",                          desc = "References" },
+      { "<Leader>lr",  "<CMD>Lspsaga rename<CR>",                                        desc = "Rename Symbol" },
+      { "<Leader>lt",  "<CMD>Lspsaga goto_type_definition<CR>",                          desc = "Type Definition" },
+      { "<Leader>lo",  "<CMD>Lspsaga outline<CR>",                                       desc = "Outline" },
+      -- diagnostics
+      { "<Leader>le",  "<CMD>Lspsaga show_line_diagnostics<CR>",                         desc = "Line Diagnostics" },
+      { "<Leader>lb",  "<CMD>Lspsaga show_buf_diagnostics<CR>",                          desc = "Buffer Diagnostics" },
+      { "<Leader>ln",  "<CMD>Lspsaga diagnostic_jump_next<CR>",                          desc = "Next Diagnostic" },
+      { "<Leader>lp",  "<CMD>Lspsaga diagnostic_jump_prev<CR>",                          desc = "Prev Diagnostic" },
+    }
+  },
+  -- {
+  --   "ray-x/lsp_signature.nvim",
+  --   event = "InsertEnter",
+  --   opts = {
+  --     doc_lines = 0,
+  --     hint_enable = false,
+  --     floating_window_off_y = 3,
+  --     floating_window_above_cur_line = false,
+  --   },
+  -- },
+  {
+    "zeioth/none-ls-autoload.nvim",
+    event = "BufEnter",
+    dependencies = {
+      "mason.nvim",
+      { "nvimtools/none-ls.nvim", opts = {} },
+    },
+    opts = {},
+  },
+  {
+    "bassamsdata/namu.nvim",
+    opts = {
+      global = {},
+      namu_symbols = { -- Specific Module options
+        options = {
+          movement = {
+            next = { "<C-j>", "<C-n>", "<DOWN>" },
+            previous = { "<C-k>", "<C-p>", "<UP>" },
+          }
+        },
+      },
+    },
+    keys = {
+      { "<Leader>ls", "<CMD>Namu symbols<CR>",  desc = "LSP Symbols" },
+      { "<Leader>lS", "<CMD>Namu workspace<CR>", desc = "LSP Workspace Symbols" },
+    }
+  }
+}

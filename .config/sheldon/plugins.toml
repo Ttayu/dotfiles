@@ -1,0 +1,41 @@
+# sheldon: remote plugins only. Local files are sourced from .zshrc.
+
+shell = "zsh"
+
+# used by zsh/mise.zsh
+[plugins.zsh-defer]
+github = "romkatv/zsh-defer"
+
+[plugins.colors]
+inline = 'autoload -Uz colors && colors'
+
+[plugins.zsh-256color]
+github = "chrissicool/zsh-256color"
+
+[plugins.pastel]
+github = "iboyperson/pastel"
+
+[plugins.fast-syntax-highlighting]
+github = "zdharma/fast-syntax-highlighting"
+
+[plugins.zsh-completions]
+github = "zsh-users/zsh-completions"
+
+[plugins.zsh-autosuggestions]
+github = "zsh-users/zsh-autosuggestions"
+
+[plugins.enhancd]
+github = "b4b4r07/enhancd"
+
+[plugins.enhancd-post]
+inline = """
+  export ENHANCD_COMPLETION_BEHAVIOR=list
+"""
+
+[plugins.zsh-autopair]
+github = "hlissner/zsh-autopair"
+# skip autopair's `bindkey | cut` lookups at load (values for bindkey -e)
+hooks.pre = "AUTOPAIR_SPC_WIDGET=self-insert AUTOPAIR_BKSPC_WIDGET=backward-delete-char AUTOPAIR_DELWORD_WIDGET=backward-kill-word"
+
+[plugins.fzf-docker]
+github = "pierpo/fzf-docker"

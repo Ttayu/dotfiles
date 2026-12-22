@@ -4,6 +4,7 @@
 
 # not ignore
 !/bin/
+!/tests/
 !/zsh/
 !/Brewfile.linux
 !/Brewfile.macos
