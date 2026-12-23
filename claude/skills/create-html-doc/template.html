@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE</title>
+<link rel="icon" href="data:,"><!-- stops the browser from requesting /favicon.ico -->
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --border: #d1d9e0; --accent: #0969da;
+  --code-bg: #f6f8fa; --note-bg: #ddf4ff; --warn-bg: #fff8c5;
+  --sans: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --border: #3d444d; --accent: #4493f8;
+    --code-bg: #161b22; --note-bg: #0c2d6b; --warn-bg: #3b2e00;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 var(--sans); }
+a { color: var(--accent); }
+.layout { display: grid; grid-template-columns: 14rem minmax(0, 46rem); gap: 3rem;
+  justify-content: center; padding: 2rem 1.5rem 4rem; }
+nav.toc { position: sticky; top: 1.5rem; align-self: start; font-size: .9rem; }
+nav.toc ol { padding-left: 1.2rem; margin: .5rem 0; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); }
+h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 .5rem; }
+h2 { margin-top: 2.5rem; padding-bottom: .3rem; border-bottom: 1px solid var(--border); }
+h2, h3 { scroll-margin-top: 1rem; }
+.lede { color: var(--muted); font-size: 1.1rem; }
+code { font-family: var(--mono); font-size: .9em; background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { border: 1px solid var(--border); padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--code-bg); }
+figure { margin: 1.5rem 0; text-align: center; }
+figure svg { max-width: 100%; height: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; }
+.note, .warn { border-left: 4px solid var(--accent); background: var(--note-bg); padding: .6rem 1rem; border-radius: 4px; margin: 1rem 0; }
+.warn { border-left-color: #d4a72c; background: var(--warn-bg); }
+footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; }
+@media (max-width: 60rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  nav.toc { position: static; }
+}
+@media print { nav.toc { display: none; } .layout { display: block; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#example">Example</a></li>
+    <li><a href="#pitfalls">Pitfalls</a></li>
+    <li><a href="#summary">Summary</a></li>
+  </ol>
+</nav>
+<main>
+<header>
+  <h1>TITLE</h1>
+  <p class="lede">One sentence: what this is and why the reader should care.</p>
+</header>
+
+<section id="overview">
+  <h2>Overview</h2>
+  <p>Context, the problem it solves, and the key terms.</p>
+  <div class="note"><strong>Note.</strong> A point the reader should not miss.</div>
+</section>
+
+<section id="how-it-works">
+  <h2>How it works</h2>
+  <figure>
+    <svg viewBox="0 0 520 90" role="img" aria-labelledby="fig1-title">
+      <title id="fig1-title">Input passes through a step and becomes output</title>
+      <defs>
+        <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M0,0 L8,4 L0,8 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="10" y="20" width="130" height="50" rx="8"/>
+        <rect x="195" y="20" width="130" height="50" rx="8"/>
+        <rect x="380" y="20" width="130" height="50" rx="8"/>
+        <path d="M140,45 H192" marker-end="url(#arrow)"/>
+        <path d="M325,45 H377" marker-end="url(#arrow)"/>
+      </g>
+      <g fill="currentColor" font-size="15" text-anchor="middle">
+        <text x="75" y="50">Input</text>
+        <text x="260" y="50">Step</text>
+        <text x="445" y="50">Output</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. What the reader should notice in the diagram.</figcaption>
+  </figure>
+</section>
+
+<section id="example">
+  <h2>Example</h2>
+  <pre><code>code goes here; escape &lt; and &amp;</code></pre>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Option</th><th>Strength</th><th>Cost</th></tr></thead>
+      <tbody><tr><td>A</td><td>…</td><td>…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="pitfalls">
+  <h2>Pitfalls</h2>
+  <div class="warn"><strong>Unverified.</strong> Mark claims not backed by a source like this.</div>
+</section>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <ul><li>Three to five takeaways.</li></ul>
+</section>
+
+<footer>Sources: list them here.</footer>
+</main>
+</div>
+</body>
+</html>

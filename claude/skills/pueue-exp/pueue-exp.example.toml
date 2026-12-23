@@ -1,0 +1,37 @@
+# Example per-project settings for the pueue-exp skill. Copy to <project>/.claude/pueue-exp.toml and edit.
+# Claude reads this file directly (no parser). Placeholders filled per run:
+#   {name}  run name, also the pueue label (unique per run)
+#   {gpu}   GPU index from `gpus`
+#   {args}  extra arguments for this run (may be empty)
+#   {log} {curve} {metric}  the values below, after their own placeholders are filled
+
+# Directory every task runs in (pueue add -w). Relative paths below are relative to it.
+workdir = "/home/you/src/example-project"
+
+# GPUs this project may use. Claude never uses a GPU that is not listed: an idle-looking GPU may be someone else's.
+gpus = [0, 1]
+
+# One pueue group per GPU, created with --parallel 1 so a GPU never runs two jobs at once.
+group = "gpu{gpu}"
+
+# Environment written into the command string, so `pueue status` shows it and it overrides whatever
+# environment pueue captured from the shell that ran `pueue add`.
+# PYTHONUNBUFFERED makes the log grow as training runs, which the early health check relies on.
+env = { CUDA_VISIBLE_DEVICES = "{gpu}", PYTHONUNBUFFERED = "1" }
+# Add allocator or cache settings here if the project needs them, e.g.
+# env = { CUDA_VISIBLE_DEVICES = "{gpu}", PYTHONUNBUFFERED = "1", PYTORCH_CUDA_ALLOC_CONF = "expandable_segments:True" }
+
+# Training command, without env and redirection.
+command = "uv run python train.py --run-name {name} {args}"
+
+# Where stdout and stderr go (its directory is created before the redirect).
+# Remove this key to keep output in pueue's own log (read with `pueue log <id> --lines 50`).
+log = "runs/{name}/train.log"
+
+# Metric history written by the training script, and the key to judge convergence on.
+curve = "runs/{name}/metrics.jsonl"
+metric = "val_loss"
+
+# Prints a one-line verdict: plateaued / still improving / getting worse. Remove the key if the project has none;
+# results are then reported as "convergence not checked, conclusion deferred".
+convergence_check = "uv run python tools/check_plateau.py {curve} --key {metric}"

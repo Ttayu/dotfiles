@@ -4,6 +4,7 @@
 
 # not ignore
 !/bin/
+!/claude/
 !/tests/
 !/zsh/
 !/Brewfile.linux
@@ -21,3 +22,6 @@
 !/.tmux.conf
 !/.zshrc
 !/.zshenv
+
+# per-project Claude Code state (plans, local settings) under any directory
+.claude/
