@@ -15,3 +15,7 @@
 # ~/.config/mise/config.local.toml  (machine-specific mise settings and tools)
 #   [settings]
 #   use_versions_host = false
+#
+# ~/.claude/settings.machine.json  (Claude Code settings for this machine, chmod 600; zsh/alias.zsh passes
+#   it with --settings, above ~/.claude/settings.json, so env merges variable by variable)
+#   {"env": {"HTTPS_PROXY": "...", "NO_PROXY": "...", "LD_PRELOAD": "..."}}

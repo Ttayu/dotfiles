@@ -25,3 +25,5 @@ alias h='cd ~'
 alias cn="cd $DOTFILES/.config/$NVIM_APPNAME"
 alias vn="v $DOTFILES/.config/$NVIM_APPNAME/init.lua"
 alias reload='exec $SHELL -l'
+# Claude Code settings for this machine only (proxy env etc., not in the repo); see zsh/local.example.zsh.
+if [[ -r ~/.claude/settings.machine.json ]]; then alias claude='claude --settings ~/.claude/settings.machine.json'; fi
