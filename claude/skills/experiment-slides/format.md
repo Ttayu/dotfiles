@@ -104,10 +104,12 @@ paginate: true
 # 症状：キャッシュを切るとレイテンシが 2 倍になる
 ## Symptom: latency doubles when the cache is off
 
-- 機序：リクエストは先にキャッシュを引き、外れたときだけ DB を読む
-  Mechanism: each request checks the cache first and reads the database only on a miss
+- 仕組み：リクエストは先にキャッシュを引き、外れたときだけ DB を読む
+  How it works: each request checks the cache first and reads the database only on a miss
 - 症状：キャッシュを切ると p50 が 2 倍になる
   Symptom: with the cache off, p50 latency doubles
+- 指標：p50 レイテンシ。遅い側の外れ値は見えない
+  Metric: p50 latency; it does not show the slow outliers
 
 図表：`results/bench/cache_off_vs_on.png` — the p50 line from the 12:00 mark on
 
@@ -117,9 +119,13 @@ Source: results/bench/cache_off.log (p50 lines)
 
 ---
 
-# 原因：DB の接続待ちが支配的
-## Cause: waiting for a database connection dominates
+# 因子：接続プールの大きさが疑わしい
+## Factor: the connection pool size is the suspect
 
+- 因子：接続プールの大きさ（疑い）、クエリの重さ（疑い）
+  Factors: connection pool size (suspected), query cost (suspected)
+- 機序（疑い）：外れたリクエストが接続を待ち、待ち時間がレイテンシに加わる
+  Mechanism (suspected): requests that miss wait for a connection, and the wait adds to the latency
 - [TODO: 接続待ち時間の実測]
   [TODO: measured connection wait]
 
@@ -130,4 +136,16 @@ Source: results/bench/cache_off.log (p50 lines)
 - out: `results/bench/slide_figures/wait_vs_query.png`
 
 ---
+
+# 介入：接続待ちをなくすために接続プールを広げる
+## Intervention: enlarge the connection pool to remove the wait
+
+- 指標：[TODO: p50 の変更前と変更後]
+  Metric: [TODO: p50 before and after]
+- 理由：[TODO: 接続待ちが減った分だけ p50 が下がったか]
+  Why: [TODO: did p50 fall by as much as the wait did]
+- 副作用：[TODO: DB のメモリ使用量]
+  Side effect: [TODO: memory use of the database]
+- 未確定：クエリの重さがどれだけ効くか
+  Open: how much the query cost contributes
 ````
