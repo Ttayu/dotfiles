@@ -61,8 +61,11 @@ Working code is not the goal; code that reads well and is cheap to change is.
 - The test comes before the code, for code that is kept: another module imports it, or it reaches the main branch.
   Exploratory code may skip the tests, never the linters and types. For a bug in kept code it is one test: the smallest
   that fails, in the layer whose code was wrong.
-- To know whether the tests hold, break the code on purpose. "Untested" is a reason for a new test only if the owning
-  layer stays green then. No tests for what the types rule out, for libraries, or for log text.
+- A new test is seen to fail once, for the right reason: before its code is written or, if the code came first, by
+  breaking the rule it guards. Whoever wrote the test does this and reports the failure it gave; a review reads that,
+  and repeats it only where it has a doubt.
+- "Untested" is a reason for a new test only if the owning layer stays green when the rule is broken. No tests for what
+  the types rule out, for libraries, or for log text.
 - A test that fails now and then has a cause. Find it; do not run it again until it is green.
 - A claim of faster, smaller or better carries the numbers before and after, and the command that produced them.
 
