@@ -1,6 +1,7 @@
 #!/usr/bin/env zsh
 # Link this repository's files into $HOME. Safe to re-run: correct links are left alone, a wrong
-# symlink is replaced, and a real file or directory is first moved to <name>.bak.<timestamp>.
+# symlink is replaced, and a real file or directory is first moved to <name>.bak.<timestamp>, or out of
+# ~/.claude for an agent, hook or skill.
 set -euo pipefail
 repo=${0:A:h:h}
 
@@ -28,9 +29,13 @@ for p in $links; do
   link $repo/$p $HOME/$p "~/$p" $HOME/$p.bak.$ts
 done
 
-# claude/<x> -> ~/.claude/<x> one by one, so skills and files that are not in the repo stay. What a link
-# replaces goes out of ~/.claude: a <skill>.bak folder in ~/.claude/skills would load as a second skill.
-for src in $repo/claude/{settings.json,agents/*,hooks/*,skills/*}(N); do
+# claude/<x> -> ~/.claude/<x> one by one, so skills and files that are not in the repo stay.
+for p in CLAUDE.md settings.json; do
+  link $repo/claude/$p $HOME/.claude/$p "~/.claude/$p" $HOME/.claude/$p.bak.$ts
+done
+# What these links replace goes out of ~/.claude: a <skill>.bak folder in ~/.claude/skills would load as a
+# second skill.
+for src in $repo/claude/{agents,hooks,skills}/*(N); do
   p=${src#$repo/claude/}
   link $src $HOME/.claude/$p "~/.claude/$p" $HOME/.local/share/dotfiles-backup/$ts/claude/$p
 done
