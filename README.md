@@ -21,4 +21,5 @@ see `zsh/local.example.zsh`.
 ```sh
 zsh ~/dotfiles/bin/link.sh
 ```
-A real file or directory in the way is moved to `<name>.bak.<timestamp>`.
+A real file or directory in the way is moved to `<name>.bak.<timestamp>`, an agent, hook or skill to
+`~/.local/share/dotfiles-backup/<timestamp>/`.
