@@ -146,6 +146,12 @@ Source: results/bench/cache_off.log (p50 lines)
   Why: [TODO: did p50 fall by as much as the wait did]
 - 副作用：[TODO: DB のメモリ使用量]
   Side effect: [TODO: memory use of the database]
-- 未確定：クエリの重さがどれだけ効くか
-  Open: how much the query cost contributes
+- 考察：[TODO: 確認できたことと次の実験]。未確定：クエリの重さがどれだけ効くか
+  Discussion: [TODO: what is confirmed and the next experiment]. Open: how much the query cost contributes
+
+作図依頼：
+- claim: p50 falls after the change by as much as the wait does
+- sources: `results/bench/pool_size.csv`
+- layout: graph x=pool size, y=ms; two lines: p50, wait
+- out: `results/bench/slide_figures/p50_before_after.png`
 ````

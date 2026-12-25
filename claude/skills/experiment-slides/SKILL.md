@@ -25,16 +25,16 @@ Request: $ARGUMENTS
 - If none exists, say "creating docs/SLIDES_<topic>.md" and start from the template in format.md.
   Never overwrite another file, and never start a second manuscript for the same talk.
 
-## Story shape: one problem = 2–4 slides along the seven axes
+## Story shape: one problem = 3–4 slides along the seven axes
 
 | Slide | Items | Content |
 |---|---|---|
 | 1 | 症状 + 指標 | What goes wrong and under which conditions, shown as a figure; the number that stands for it, and what that number misses. Open with one 仕組み sentence (how the system works here) if the audience needs it |
 | 2 | 因子 + 機序 | The candidate factors, each marked 疑い, 確認済み or 除外済み; the causal path from the factor to the symptom, marked the same way; the experiment that tested it (script path) |
-| 3 | 介入 or 対処, 副作用, 考察 | What changed and why: 介入 if it treats the factor or the mechanism, 対処 if it treats the symptom or no mechanism is stated. The metric before and after as a figure, and why it moved: through the 機序 of slide 2, or another way. What else moved, cost included. Then what is confirmed, what is 未確定, what comes next |
+| 3 | 介入 or 対処, 副作用, 考察 | What changed and why: 介入 if it treats the factor or the mechanism, 対処 if it treats the symptom, or if the mechanism is not stated or is 除外済み. The metric before and after as a figure, and why it moved: through the 機序 of slide 2, or another way. What else moved, cost included. Then what is confirmed, what is 未確定, what comes next |
 
-No axis is left out: one that was not measured is a `[TODO: …]`, one that is `unknown` in the run record is a
-`未確定` item. A factor or mechanism that is still 疑い keeps that mark on its slide, and the question it leaves open is a
+No axis is left out: one that was not measured is a `[TODO: …]`, one that is `unknown` in the run record, or an
+`unexplained:` line of it, is a `未確定` item. A factor or mechanism that is still 疑い keeps that mark on its slide, and the question it leaves open is a
 `未確定` item in 考察. When 副作用 needs its own figure, 副作用 + 考察 is a fourth slide.
 Use more slides only when one slide would need two figures. Detailed numbers and rejected approaches go to
 appendix slides. Every problem keeps this shape, so the deck reads as one story.
